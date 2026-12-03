@@ -1,0 +1,32 @@
+# Build outputs. QNX-built binaries are never committed.
+build/
+target/
+*.o
+*.pdb
+
+# Results of a local run (a sample report lives in docs/sample-report/)
+report/
+
+# Files fetched or generated on this machine that are not redistributed
+local/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Never commit QNX SDP content
+qnx800/
+**/qnxsdp-env.*
+
+# Private working notes
+CLAUDE.md
+.claude/
+docs/PROJECT_BRIEF.md
+docs/SETUP_HANDOFF.md
+docs/SETUP_LOG.md
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
