@@ -131,16 +131,24 @@ def _classify(c_line: str, c_context: str) -> tuple[str, str]:
     for needle, kind, check in CHECKS:
         if needle in c_context:
             return kind, check
-    return "site", "Ported by hand-off from the C line shown. Compare the two."
+    return "marked line", "The port names this C line as where the code came from. Compare the two."
 
 
 def review_queue(c_text: str, rust_text: str) -> dict:
     """Pairs `// C:n` markers in the port with the C lines they name."""
     c_lines = c_text.splitlines()
+    rust_lines = rust_text.splitlines()
     items, claimed = [], set()
-    for rust_no, line in enumerate(rust_text.splitlines(), 1):
-        for m in re.finditer(r"\bC:(\d+)", line):
+    for marker_no, marker_line in enumerate(rust_lines, 1):
+        for m in re.finditer(r"\bC:(\d+)", marker_line):
             c_no = int(m.group(1))
+            rust_no, line = marker_no, marker_line
+            if marker_line.lstrip().startswith("//"):
+                # A marker on a line of its own stands for the code below it.
+                below = next((n for n in range(marker_no + 1, len(rust_lines) + 1)
+                              if rust_lines[n - 1].strip() and not rust_lines[n - 1].lstrip().startswith("//")), None)
+                if below:
+                    rust_no, line = below, rust_lines[below - 1]
             if not 1 <= c_no <= len(c_lines):
                 items.append({"c_line": c_no, "rust_line": rust_no, "kind": "bad reference", "c_code": "",
                               "rust_code": line.strip(), "check": f"The port refers to C line {c_no}, which does not exist."})

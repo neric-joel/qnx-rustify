@@ -2,12 +2,17 @@
 
 from __future__ import annotations
 
+import re
 import sys
 import time
 from contextlib import contextmanager
 from typing import Callable
 
 Sink = Callable[[dict], None]
+
+# Rust's test harness ends with "; finished in 0.10s". Timings measured on QNX
+# are not published, so they are cut before a line enters the stream.
+TIMING = re.compile(r";?\s*finished in [0-9.]+\s*s\b")
 
 
 class Events:
@@ -21,7 +26,7 @@ class Events:
             sink(event)
 
     def log(self, line: str, stage: str = "") -> None:
-        self.emit("log", stage=stage, line=line)
+        self.emit("log", stage=stage, line=TIMING.sub("", line))
 
     @contextmanager
     def stage(self, stage_id: str, title: str):
