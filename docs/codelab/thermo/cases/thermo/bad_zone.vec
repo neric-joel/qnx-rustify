@@ -1,0 +1,5 @@
+# Zone 7 does not exist. The server has four.
+set 0 190
+get 7
+get 0
+quit

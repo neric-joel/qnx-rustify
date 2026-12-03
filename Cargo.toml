@@ -1,0 +1,28 @@
+# Cargo workspace for the Rust in this repository.
+#
+# The checker (python -m rustify) does not use Cargo. It calls the rustc from
+# the QNX SDP directly, so it also works where cargo cannot run. These
+# manifests are for building by hand, with the QNX SDP environment loaded:
+#
+#     cargo build --release --target x86_64-pc-qnx
+#
+# They have not been built with Cargo on the machine this repository was
+# developed on: an application-control policy blocks cargo.exe there.
+# `python -m rustify doctor` reports whether cargo starts on yours.
+
+[workspace]
+resolver = "2"
+members = [
+    "qnx-ipc",
+    "ports/gateway-proto",
+    "ports/gateway",
+    "ports/gwclient",
+    "ports/kv",
+    "ports/probe",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false

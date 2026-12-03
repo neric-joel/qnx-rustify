@@ -1,0 +1,6 @@
+#!/bin/sh
+# Runs the checker from any directory:  qnx-rustify doctor | verify | ui | convert
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+PYTHONPATH="$here${PYTHONPATH:+:$PYTHONPATH}"
+export PYTHONPATH
+exec python3 -m rustify "$@"

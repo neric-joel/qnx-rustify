@@ -1,0 +1,10 @@
+[package]
+name = "qnx-ipc"
+description = "Safe Rust for QNX native message passing: MsgSend, MsgReceive, MsgReply and pulses"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+# No dependencies: std only, no libc, no build script, no proc macro.
+[dependencies]

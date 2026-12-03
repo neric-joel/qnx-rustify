@@ -1,0 +1,14 @@
+# Append this to suite.toml in the repository root.
+
+[[program]]
+id = "thermo"
+title = "Thermostat"
+kind = "server"
+blurb = "A name_attach server that keeps the latest reading per zone. The codelab example."
+name = "thermo"
+c = "corpus/thermo/thermo.c"
+headers = ["corpus/thermo/thermo.h"]
+rust = "ports/thermo/src/main.rs"
+deps = ["qnx_ipc"]
+client_c = "corpus/thermo/thermo_client.c"
+cases = "cases/thermo/cases.toml"

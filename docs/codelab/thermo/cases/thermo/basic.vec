@@ -1,0 +1,8 @@
+# Every message type, and every error the server can answer with.
+get 1
+set 1 215
+set 1 220
+get 1
+set 9 100
+raw 0x3ff
+quit

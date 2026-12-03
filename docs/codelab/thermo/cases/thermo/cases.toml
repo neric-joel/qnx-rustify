@@ -1,0 +1,26 @@
+# Test cases for the thermostat server.
+#
+# Each case is a command file fed to the unchanged C client. The checker runs
+# it three times against the C server and three times against the Rust server
+# and compares the client's transcript and both exit codes.
+#
+# Write these before the port.
+
+[[case]]
+id = "basic"
+title = "Set, get and every error code"
+vector = "basic.vec"
+
+[[case]]
+id = "zones"
+title = "Each zone keeps its own reading"
+vector = "zones.vec"
+
+[[case]]
+id = "bad-zone"
+title = "Reading a zone that does not exist"
+vector = "bad_zone.vec"
+limit = 4
+# The C original never answers this client (the SEEDED FAULT in the TH_GET
+# handler), so the C side of this case is expected to hang.
+c_fault = "forgotten reply"

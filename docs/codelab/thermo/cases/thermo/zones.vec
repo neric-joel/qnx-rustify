@@ -1,0 +1,10 @@
+# Four zones, negative readings, and counts that grow per zone.
+set 0 190
+set 3 -45
+set 0 195
+get 0
+get 3
+get 2
+set 2 0
+get 2
+quit

@@ -1,0 +1,11 @@
+[package]
+name = "probe"
+description = "Prints the struct layouts the Rust side declares, to be diffed against corpus/probe/layout_probe.c"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+qnx-ipc = { path = "../../qnx-ipc" }
+gateway-proto = { path = "../gateway-proto" }

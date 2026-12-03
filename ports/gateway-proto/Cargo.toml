@@ -1,0 +1,10 @@
+[package]
+name = "gateway-proto"
+description = "Wire protocol of the sensor gateway: the Rust counterpart of corpus/gateway/gateway.h"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+qnx-ipc = { path = "../../qnx-ipc" }
