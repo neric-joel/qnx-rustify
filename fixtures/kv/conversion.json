@@ -1,0 +1,18 @@
+{
+ "program": "kv",
+ "backend": "file",
+ "model": "claude-opus-5-5",
+ "date": "2026-12-02",
+ "drafts": 1,
+ "installed": true,
+ "history": [
+  {
+   "draft": 1,
+   "ok": true,
+   "gate": "",
+   "summary": "23 of 24 cases matching, 1 fault only in C"
+  }
+ ],
+ "c_sha256": "477610ed826620a6b14956bdad0c4daf44db4f0268be48558eddc95366ed24da",
+ "sha256": "da43c933523c95283528a4dbf9326e893728c8e5dd270ee63a2314a601f471e2"
+}

@@ -1,0 +1,14 @@
+{
+ "ok": true,
+ "gate": "",
+ "summary": "11 of 12 cases matching, 1 fault only in C",
+ "problems": [],
+ "counts": {
+  "cases": 12,
+  "matching": 11,
+  "differing": 0,
+  "flaky": 0,
+  "c_fault": 1
+ },
+ "warnings": 0
+}
