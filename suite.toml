@@ -1,0 +1,41 @@
+# What `qnx-rustify verify` builds and checks.
+
+[crate]
+tests = ["qnx-ipc/tests/on_target.rs"]
+probe_c = "corpus/probe/layout_probe.c"
+probe_rust = "ports/probe/src/main.rs"
+probe_deps = ["qnx_ipc", "gateway_proto"]
+
+[[library]]
+name = "qnx_ipc"
+source = "qnx-ipc/src/lib.rs"
+
+[[library]]
+name = "gateway_proto"
+source = "ports/gateway-proto/src/lib.rs"
+deps = ["qnx_ipc"]
+
+[[program]]
+id = "gateway"
+title = "Sensor gateway"
+kind = "server"
+blurb = "A name_attach server that stores sensor values, parks clients for deferred replies, times them out from a timer pulse and reads long bursts with MsgRead."
+name = "sensor_gateway"
+c = "corpus/gateway/gateway.c"
+headers = ["corpus/gateway/gateway.h"]
+rust = "ports/gateway/src/main.rs"
+deps = ["qnx_ipc", "gateway_proto"]
+client_c = "corpus/gateway/gwclient.c"
+client_rust = "ports/gwclient/src/main.rs"
+cases = "cases/gateway/cases.toml"
+mutations = "cases/gateway/mutations.toml"
+context = ["ports/gateway-proto/src/lib.rs"]
+
+[[program]]
+id = "kv"
+title = "Key-value store"
+kind = "filter"
+blurb = "A stdin-driven store in legacy C: fixed key buffer, strcpy, hand-rolled linked list, manual malloc and free."
+c = "corpus/kv/kv.c"
+rust = "ports/kv/src/main.rs"
+cases = "cases/kv/cases.toml"

@@ -1,0 +1,12 @@
+# QNX Rustify settings. Paths must not contain spaces (the QNX linker fails on them).
+
+[sdp]
+root = "D:/qnx800"              # QNX SDP 8.0 install; holds qnxsdp-env.bat / qnxsdp-env.sh
+qcc_variant = "gcc_ntox86_64"
+rust_target = "x86_64-pc-qnx"
+
+[target]
+host = "192.168.56.101"         # `mkqnximage --getip`
+user = "root"
+key = "D:/qnxvm/key/qnxvm_key"  # private key whose .pub was given to mkqnximage --ssh-ident
+dir = "/tmp/rustify"            # scratch directory on the target, removed after each run
