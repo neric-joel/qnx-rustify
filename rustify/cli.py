@@ -84,17 +84,17 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--program", action="append", help="check only this program (repeatable)")
     p.add_argument("--runs", type=int, default=3, help="runs per case and build (default 3)")
     p.add_argument("--no-mutations", action="store_true", help="skip the mutation check")
-    p.add_argument("--from-fixtures", action="store_true",
-                   help="use the committed converter output as is; never calls a model (this is the default)")
     p.add_argument("-v", "--verbose", action="store_true", help="show every line from the target")
     p.set_defaults(fn=_verify)
 
     p = sub.add_parser("convert", help="draft a Rust port of one program with Claude, then check it on the target")
     p.add_argument("program", help="program id from suite.toml")
-    p.add_argument("--backend", choices=["auto", "api", "cli"], default="auto",
-                   help="api: Anthropic API (ANTHROPIC_API_KEY); cli: the local `claude` command")
-    p.add_argument("--model", default=None)
+    p.add_argument("--backend", choices=["auto", "api", "cli", "file"], default="auto",
+                   help="api: Anthropic API through the Python SDK; cli: the local `claude` command; "
+                        "file: write the prompt to a file and read the reply from one")
+    p.add_argument("--model", default=None, help="model id (default claude-opus-5-5)")
     p.add_argument("--attempts", type=int, default=3, help="fix attempts after the first draft (default 3)")
+    p.add_argument("--runs", type=int, default=3, help="runs per case and build (default 3)")
     p.set_defaults(fn=_convert)
 
     p = sub.add_parser("ui", help="open the report in a local web app and run the checker from it")

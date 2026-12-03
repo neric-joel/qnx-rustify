@@ -13,6 +13,7 @@ from pathlib import Path
 
 from . import analyze
 from .config import BIN, ROOT, Config, rel
+from .convert import origin
 from .events import Events
 from .sdp import Sdp
 from .suite import Case, Program, Suite
@@ -234,6 +235,7 @@ class Checker:
                   "build": _build_summary(builds.get(p.bin("c")))},
             "headers": [{"path": rel(h), "source": h.read_text(encoding="utf-8")} for h in p.headers if embed],
             "rust": {"path": rel(p.rust), "lines": analyze.count_lines(rust_text), "source": rust_text if embed else "",
+                     "origin": origin(p),
                      "safety": analyze.safety(rust_text, allowed) if rust_text else None,
                      "build": _build_summary(builds.get(p.bin("rs")))},
             "review": analyze.review_queue(c_text, rust_text) if c_text and rust_text else {"items": [], "unmapped": []},
