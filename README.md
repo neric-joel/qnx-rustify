@@ -66,7 +66,7 @@ Everything that is checked happens on the QNX target.
 
 ## Quick start
 
-Clone the repository into a path without spaces, then set the SDP folder, the target's address and the SSH key in `rustify.toml`.
+Clone the repository into a path without spaces (`git clone https://github.com/neric-joel/qnx-rustify.git`), then set the SDP folder, the target's address and the SSH key in `rustify.toml`.
 
 ```
 python -m rustify doctor
