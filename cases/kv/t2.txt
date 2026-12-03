@@ -1,0 +1,8 @@
+SET k v1
+SET k v2
+GET k
+FOO
+SET onlykey
+DEL nope
+
+DUMP

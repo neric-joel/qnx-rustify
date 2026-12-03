@@ -1,0 +1,87 @@
+# Test cases for the sensor gateway.
+#
+# Each case is a vector file fed to the unchanged C client. The checker runs it
+# three times against the C server and three times against the Rust server and
+# compares the client transcript and both exit codes.
+#
+# These were written and committed before the server was ported.
+
+[[case]]
+id = "basic"
+title = "Set, get and every error code"
+vector = "basic.vec"
+
+[[case]]
+id = "bulk"
+title = "Bursts longer than the receive buffer"
+vector = "bulk.vec"
+covers = "MsgRead"
+
+[[case]]
+id = "waiters"
+title = "Deferred replies and timer-driven timeouts"
+vector = "waiters.vec"
+covers = "parked receive ids, timer pulses"
+
+[[case]]
+id = "pulses"
+title = "Client pulses"
+vector = "pulses.vec"
+covers = "MsgSendPulse"
+
+[[case]]
+id = "quit-with-waiters"
+title = "Shutdown while clients are blocked"
+vector = "quit_with_waiters.vec"
+
+[[case]]
+id = "random-1"
+title = "200 random commands, seed 1"
+vector = "random_1.vec"
+
+[[case]]
+id = "random-2"
+title = "200 random commands, seed 2"
+vector = "random_2.vec"
+
+[[case]]
+id = "random-3"
+title = "200 random commands, seed 3"
+vector = "random_3.vec"
+
+# -- robustness on the target ---------------------------------------------
+
+[[case]]
+id = "priority-10"
+group = "robustness"
+title = "Handler runs at the sender's priority (10)"
+vector = "prio.vec"
+launcher = "on -p 10"
+expect = "sender=10 running=10"
+
+[[case]]
+id = "priority-40"
+group = "robustness"
+title = "Handler runs at the sender's priority (40)"
+vector = "prio.vec"
+launcher = "on -p 40"
+expect = "sender=40 running=40"
+
+[[case]]
+id = "killed-client"
+group = "robustness"
+title = "Client killed while REPLY-blocked"
+hold = "hold.vec"
+vector = "after_kill.vec"
+expect = "waiting=0"
+covers = "_PULSE_CODE_UNBLOCK"
+
+[[case]]
+id = "table-full"
+group = "robustness"
+title = "Fifth waiter on a table of four"
+vector = "table_full.vec"
+limit = 4
+# The C original never answers this client (the seeded fault in the GW_WAIT
+# handler), so the C side of this case is expected to hang.
+c_fault = "forgotten reply"

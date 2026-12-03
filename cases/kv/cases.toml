@@ -1,0 +1,21 @@
+# Test inputs for the key-value store: each file is fed to the program on
+# stdin, three times for the C build and three times for the Rust build, and
+# stdout and the exit code are compared.
+#
+# These were written and committed before the program was ported.
+
+[[case]]
+glob = "t[123].txt"
+title = "Hand-written commands"
+
+[[case]]
+glob = "r*.txt"
+title = "200 random commands"
+
+[[case]]
+id = "long-key"
+input = "t4_longkey.txt"
+title = "A 32-character key"
+# kv.c copies the key into a 16-byte field with strcpy (the seeded fault), so
+# the C side of this case is expected to crash.
+c_fault = "buffer overflow"

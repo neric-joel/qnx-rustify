@@ -1,0 +1,8 @@
+# Priority inheritance. Run under `on -p N`: the handler must see the sender's
+# priority in _msg_info and must be running at that priority itself.
+prio
+set 1 1
+prio
+get 1
+prio
+quit

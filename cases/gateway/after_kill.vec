@@ -1,0 +1,7 @@
+# Run after a blocked client was killed: the server must still answer, and
+# must not count the dead client as waiting.
+stats
+set 2 22
+get 2
+stats
+quit

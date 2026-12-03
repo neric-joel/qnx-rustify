@@ -1,0 +1,16 @@
+# Set, get and every error code the gateway can answer with.
+get 3
+set 3 250
+get 3
+set 3 -40
+get 3
+set 15 7
+get 15
+set 16 1
+get 99
+calibrate 3
+raw 0x2ff 8
+raw 0x201 4
+raw 0x201 8
+stats
+quit

@@ -1,0 +1,52 @@
+# Seeded faults for the mutation check of the sensor gateway.
+#
+# Each one is applied to a copy of the Rust source, built with the SDP and run
+# on the target against the committed cases. The checker should flag every one
+# of them. One it misses is a gap in the cases, and the report lists it.
+#
+#   at       the `// C:n` marker of the site to change (ports keep these)
+#   find     regular expression, searched upwards from the marker line
+#   replace  the replacement (\1 is the first group)
+#   file     a source to change instead of the port, e.g. a library it links
+
+[[mutation]]
+title = "Wrong errno"
+what = "GET of a sensor that was never set answers EINVAL instead of ENOENT."
+at = 220
+find = 'ENOENT'
+replace = 'EINVAL'
+
+[[mutation]]
+title = "Reply value off by one"
+what = "The SET reply carries a sequence number that is one too high."
+at = 206
+find = 'seq:\s*([^},]+?)\s*\}'
+replace = 'seq: \1 + 1 }'
+
+[[mutation]]
+title = "Reply left out"
+what = "A wait that times out is not answered with ETIMEDOUT. The token is only dropped."
+at = 82
+find = 'let _ = ([\w.]+)\.error\(errno::ETIMEDOUT\);'
+replace = 'drop(\1);'
+
+[[mutation]]
+title = "Wrong field offset"
+what = "min and max of the STATS reply trade places in the wire struct."
+file = "ports/gateway-proto/src/lib.rs"
+find = '24 => min: i32,\s*28 => max: i32,'
+replace = '28 => min: i32, 24 => max: i32,'
+
+[[mutation]]
+title = "Early exit"
+what = "The server stops after refusing an unknown message type."
+at = 312
+find = '(errno::ENOSYS\)\s*;)'
+replace = '\1 std::process::exit(0);'
+
+[[mutation]]
+title = "Limit check off by one"
+what = "A burst of exactly GW_MAX_BULK values is refused with E2BIG."
+at = 261
+find = '>\s*((?:gw::)?MAX_BULK)'
+replace = '>= \1'

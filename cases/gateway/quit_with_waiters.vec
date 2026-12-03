@@ -1,0 +1,7 @@
+# The server is told to stop while clients are still blocked on it. They must
+# be released with an error, not left hanging.
+bg wait 1 0
+bg wait 2 0
+sleep 150
+quit
+join

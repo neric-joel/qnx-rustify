@@ -1,0 +1,16 @@
+# Pulses from a client: fire and forget, no reply. The sleep gives the server
+# time to act on the pulse before the next request.
+set 6 600
+set 7 700
+pulse 6
+sleep 100
+get 6
+get 7
+set 6 601
+get 6
+pulse 99
+pulse 7
+sleep 100
+get 7
+stats
+quit

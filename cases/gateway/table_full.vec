@@ -1,0 +1,11 @@
+# Five clients wait on a table that holds four.
+bg wait 1 0
+bg wait 1 0
+bg wait 1 0
+bg wait 1 0
+sleep 200
+wait 1 0
+set 1 5
+join
+stats
+quit

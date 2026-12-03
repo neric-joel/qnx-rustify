@@ -1,0 +1,22 @@
+# Deferred replies: a client blocks in WAIT until another message answers it,
+# or until the timer pulse counts its timeout down.
+set 1 10
+bg wait 1 0
+bg wait 4 0
+sleep 150
+set 1 11
+set 4 44
+join
+wait 2 3
+bg wait 3 0
+bg wait 3 20
+sleep 150
+bulk 3 6
+join
+bg wait 7 2
+bg wait 8 0
+sleep 400
+set 8 80
+join
+stats
+quit

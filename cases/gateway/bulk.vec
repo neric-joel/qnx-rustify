@@ -1,0 +1,14 @@
+# Bursts of values. The server's receive buffer holds 24 bytes, so everything
+# past the header is fetched with MsgRead.
+bulk 2 3
+get 2
+bulk 2 100
+bulk 5 512
+bulk 5 513
+bulk 2 3 8
+bulk 2 10 5
+bulk 2 0
+bulk 16 4
+get 5
+stats
+quit

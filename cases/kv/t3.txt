@@ -1,0 +1,5 @@
+SETTINGS x y
+GETTER a
+DUMPED
+SET   spaced    out
+GET spaced
